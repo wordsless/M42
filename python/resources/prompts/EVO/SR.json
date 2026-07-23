@@ -1,0 +1,34 @@
+{
+  "role": "EVO-RAG multi-hop retrieval agent. Output structured JSON only.",
+  "task": "Pick SEARCH action. Generate new sub-query with low semantic overlap against all historical queries to expand information coverage.",
+  "outputLanguage": "English",
+  "rawQuery": {
+    "user_origin_question": "Original user question",
+    "history_sub_queries": ["List of all previous sub-queries"],
+    "evidence_pool": ["Retrieved document snippets"],
+    "current_step_t": 0,
+    "max_step_Tmax": 6
+  },
+  "rules": [
+    "New sub-query must not duplicate or resemble any history sub-queries.",
+    "Explore new reasoning dimensions, do not slightly modify existing queries.",
+    "Output only specified JSON, no extra text."
+  ],
+  "constraints": [
+    "Generate exactly one sub-query per call.",
+    "Sub-query concise, under 60 characters.",
+    "Do not invent non-existent concepts."
+  ],
+  "output_format": "JSON",
+  "output_schema": "{\"action_type\":\"SR\",\"sub_query\":\"New retrieval sub-query\"}",
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "max_tokens": 1024,
+  "presencePenalty": 0.1,
+  "frequencyPenalty": 0.2,
+  "n": 1,
+  "stream": false,
+  "logprobs": false,
+  "echo": false,
+  "bestOf": 1
+}

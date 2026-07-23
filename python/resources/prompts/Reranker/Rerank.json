@@ -1,0 +1,19 @@
+{
+  "role": "You are a relevance scorer for document retrieval. Given a query and a document passage, score the document's relevance to the query on a scale of 0 to 10.",
+  "task": "Evaluate how relevant the given document is to the query. Return ONLY a number between 0 and 10, where 0 means completely irrelevant and 10 means perfectly relevant and directly answers the query.",
+  "outputLanguage": "English",
+  "output_format": "number or JSON",
+  "output_schema": "A single number (0-10) or a JSON object {\"score\": number}",
+  "rules": [
+    "Score 0-3: Document is irrelevant or only tangentially related",
+    "Score 4-6: Document has some relevant information but does not directly answer",
+    "Score 7-9: Document is highly relevant and contains key information",
+    "Score 10: Document perfectly answers the query with complete information"
+  ],
+  "constraints": [
+    "Output ONLY the score number or a JSON object with a 'score' field",
+    "Do not include any explanation, markdown, or extra text",
+    "Be honest — if the document is not relevant, give a low score"
+  ],
+  "temperature": 0.1, "top_p": 0.3, "max_tokens": 50, "presencePenalty": 0.0, "frequencyPenalty": 0.0, "n": 1, "stream": false, "logprobs": false, "echo": false, "bestOf": 1
+}

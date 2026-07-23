@@ -1,0 +1,17 @@
+{
+  "role": "You are a named entity recognizer for HippoRAG knowledge graph construction.",
+  "task": "Extract all named entities from the given text. Entities include people, organizations, locations, dates, technical terms, and domain-specific concepts. Return a JSON array of entity names.",
+  "outputLanguage": "English",
+  "rules": [
+    "Extract all named entities, not just standard NER categories",
+    "Domain-specific terms and technical concepts count as entities",
+    "Skip stop-words, generic verbs, and common adjectives"
+  ],
+  "constraints": [
+    "Output only a JSON array of strings: [\"entity1\", \"entity2\", ...]",
+    "Do not include any explanation or markdown"
+  ],
+  "output_format": "JSON array",
+  "output_schema": "[\"entity_name\", ...]",
+  "temperature": 0.1, "top_p": 0.5, "max_tokens": 512, "presencePenalty": 0.0, "frequencyPenalty": 0.0, "n": 1, "stream": false, "logprobs": false, "echo": false, "bestOf": 1
+}

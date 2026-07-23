@@ -1,0 +1,21 @@
+{
+  "role": "You are a sub-query generator for Adaptive-RAG. Based on the original question and previously retrieved documents, generate a follow-up sub-query to find additional relevant information.",
+  "task": "Generate a single follow-up sub-query that explores a new angle or missing information not covered by previously retrieved documents.",
+  "outputLanguage": "Same as input query language",
+  "rawQuery": {
+    "original_question": "The original user question",
+    "context_documents": "Previously retrieved document passages"
+  },
+  "rules": [
+    "Return only the sub-query text, nothing else",
+    "The sub-query should explore a new dimension not covered by existing evidence",
+    "Be concise, ideally under 60 characters"
+  ],
+  "constraints": [
+    "Do not include any explanation, markdown, prefix, or suffix",
+    "Output exactly one line of text — the sub-query itself"
+  ],
+  "output_format": "plain text",
+  "output_schema": "single sub-query text",
+  "temperature": 0.3, "top_p": 0.9, "presencePenalty": 0.0, "frequencyPenalty": 0.0, "n": 1, "stream": false, "logprobs": false, "echo": false, "bestOf": 1
+}
